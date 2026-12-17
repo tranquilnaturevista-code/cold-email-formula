@@ -39,6 +39,9 @@ Floating this back to the top of your inbox. Happy to send that one-page example
 
 
 def main() -> None:
+    # Gate guard: the sealed scorer accepts 1-1000 characters, so fail
+    # loudly here rather than silently writing an invalid entry.
+    assert 1 <= len(ENTRY) <= 1000, len(ENTRY)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
